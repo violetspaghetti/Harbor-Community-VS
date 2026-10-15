@@ -6,7 +6,7 @@ on:
     branches: [release/community-0.9.132]
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   NODE_OPTIONS: --max-old-space-size=6144
@@ -108,9 +108,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p src-tauri/libmpv
-          gh release download community-build-dependencies-0.9.132 \
-            --repo "$GITHUB_REPOSITORY" --pattern libmpv-2.dll \
-            --dir src-tauri/libmpv
+          gh api repos/$GITHUB_REPOSITORY/releases/assets/642414427             -H "Accept: application/octet-stream" > src-tauri/libmpv/libmpv-2.dll
           echo "0a81c004aae0ee7d512b9a26e38f66281f9591e84e1663215cc3a36a4bde6f6a  src-tauri/libmpv/libmpv-2.dll" | sha256sum -c -
 
       - name: Build Pokemon engine and corresponding source bundles
