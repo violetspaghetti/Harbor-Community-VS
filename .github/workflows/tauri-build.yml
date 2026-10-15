@@ -122,6 +122,11 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Prepare fonts, native tools, and extension runtime
+        if: "!startsWith(matrix.platform.name, 'macOS')"
+        run: pnpm run setup
+
+      - name: Prepare fonts, native tools, and extension runtime (macOS)
+        if: startsWith(matrix.platform.name, 'macOS')
         env:
           HARBOR_FFMPEG_URL: ${{ matrix.platform.ffmpeg_url }}
           HARBOR_FFPROBE_URL: ${{ matrix.platform.ffprobe_url }}
