@@ -33,15 +33,9 @@ jobs:
           - name: macOS-AppleSilicon
             runner: macos-15
             target: aarch64-apple-darwin
-            bundles: dmg
+            bundles: app,dmg
             ffmpeg_url: https://www.osxexperts.net/ffmpeg71arm.zip
             ffprobe_url: https://www.osxexperts.net/ffprobe71arm.zip
-          - name: macOS-Intel
-            runner: macos-15-intel
-            target: x86_64-apple-darwin
-            bundles: dmg
-            ffmpeg_url: https://www.osxexperts.net/ffmpeg71intel.zip
-            ffprobe_url: https://www.osxexperts.net/ffprobe71intel.zip
           - name: Linux-x64
             runner: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
