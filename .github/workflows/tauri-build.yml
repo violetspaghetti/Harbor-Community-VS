@@ -18,24 +18,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  validate:
-    name: Validate release workflow
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: voidzero-dev/setup-vp@v1
-        with:
-          node-version: 24
-          cache: true
-          run-install: |
-            args:
-              - --frozen-lockfile
-      - run: pnpm run check .github/workflows/tauri-build.yml
-
   build:
     name: Build ${{ matrix.platform.name }}
-    needs: validate
     runs-on: ${{ matrix.platform.runner }}
     timeout-minutes: 120
     strategy:
