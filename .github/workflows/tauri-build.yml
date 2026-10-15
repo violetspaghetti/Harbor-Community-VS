@@ -34,10 +34,14 @@ jobs:
             runner: macos-15
             target: aarch64-apple-darwin
             bundles: dmg
+            ffmpeg_url: https://www.osxexperts.net/ffmpeg71arm.zip
+            ffprobe_url: https://www.osxexperts.net/ffprobe71arm.zip
           - name: macOS-Intel
             runner: macos-15-intel
             target: x86_64-apple-darwin
             bundles: dmg
+            ffmpeg_url: https://www.osxexperts.net/ffmpeg71intel.zip
+            ffprobe_url: https://www.osxexperts.net/ffprobe71intel.zip
           - name: Linux-x64
             runner: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
@@ -118,6 +122,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Prepare fonts, native tools, and extension runtime
+        env:
+          HARBOR_FFMPEG_URL: ${{ matrix.platform.ffmpeg_url }}
+          HARBOR_FFPROBE_URL: ${{ matrix.platform.ffprobe_url }}
         run: pnpm run setup
 
       - name: Typecheck frontend
