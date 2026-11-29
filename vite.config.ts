@@ -185,6 +185,6 @@ export default defineConfig(() => {
       include: ["qrcode"],
       exclude: ["onnxruntime-web", "@mediapipe/tasks-vision"],
     },
-    worker: { format: "es" },
+    worker: { format: "es" as const },
   };
 });
