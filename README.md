@@ -403,20 +403,16 @@ Harbor is built to keep your data on your machine.
 
 ## Install
 
-Download the latest build for macOS or Windows from the [Releases page](https://github.com/Harborofficial/Harbor/releases), use the [unofficial Linux packages](https://github.com/Thunderhawkk/harbor-linux), or open Harbor in your browser.
+Harbor supports **Windows and Linux**. Download the latest Windows build from the [Releases page](https://github.com/Harborofficial/Harbor/releases), use the [unofficial Linux packages](https://github.com/Thunderhawkk/harbor-linux), or open Harbor in your browser.
 
-| Platform    | Format                                                                                                   |
-| ----------- | -------------------------------------------------------------------------------------------------------- |
-| **macOS**   | `.dmg` (macOS 15.0 or newer, Apple silicon)                                                              |
-| **Windows** | Harbor Shipyard installer (current user install), or `winget install HarborStremio.Harbor`               |
-| **Web**     | Open in any modern browser, nothing to install                                                           |
+| Platform    | Format                                                                                          |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| **Windows** | Harbor Shipyard installer (current user install), or `winget install HarborStremio.Harbor`      |
 | **Linux**   | [Unofficial `.deb`, `.rpm`, and Flatpak packages](https://github.com/Thunderhawkk/harbor-linux) |
+| **Web**     | Open in any modern browser, nothing to install                                                  |
 
 > [!NOTE]
 > Linux packages above are community-maintained. Official Harbor Linux packages are coming soon.
-
-> [!NOTE]
-> **First launch on macOS.** Harbor's macOS builds carry an ad-hoc code signature rather than an Apple Developer ID, so Gatekeeper reports it as coming from an unidentified developer and some antivirus tools flag the download. Drag Harbor to Applications, then either run `xattr -dr com.apple.quarantine /Applications/Harbor.app` in Terminal, or open **System Settings > Privacy & Security** and choose **Open Anyway**. If you would rather not trust a binary, [build from source](#build-from-source).
 
 **Out of the box, Harbor lets you browse Cinemeta's metadata catalog.** Playback and casting require your own media or a configured source you are authorized to access. Adding a free **TMDB key** in Settings is optional and unlocks the richer trending, theaters, per service, and Watch on experiences described above. Your installed Stremio addons merge in automatically when you sign in, deduplicated against the built in rails.
 
@@ -486,7 +482,7 @@ pnpm tauri build --no-bundle   # the app binary
 pnpm shipyard                  # Harbor Shipyard, the Windows installer
 ```
 
-Bundles are emitted for macOS and Linux (dmg, deb, rpm, and AppImage). Windows installs through Harbor Shipyard.
+Bundles are emitted for Linux (deb, rpm, and AppImage). Windows installs through Harbor Shipyard.
 
 </details>
 
@@ -577,7 +573,7 @@ Directional, not a set of promises. Priorities shift with feedback.
 - [x] Live TV EPG guide and Multiview
 - [x] First class anime room with Kitsu and AniZip
 - [x] Theme studio with custom layouts
-- [x] macOS, Windows, and web launch builds
+- [x] Windows and web launch builds
 - [ ] Official Linux packages
 - [ ] Expanded casting device matrix (AirPlay 2, more Roku and Chromecast targets)
 - [ ] More translations
@@ -681,5 +677,5 @@ Thank you to everyone, named and unnamed, whose open work Harbor builds upon.
 [badge-tauri]: https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white&labelColor=1a1a1a
 [badge-react]: https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white&labelColor=1a1a1a
 [badge-rust]: https://img.shields.io/badge/core-Rust%20to%20WASM-DEA584?style=for-the-badge&logo=rust&logoColor=white&labelColor=1a1a1a
-[badge-platforms]: https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Web-8a8a8a?style=for-the-badge&labelColor=1a1a1a
+[badge-platforms]: https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20Web-8a8a8a?style=for-the-badge&labelColor=1a1a1a
 [badge-linux-packages]: https://img.shields.io/badge/Linux-packages-8a8a8a?style=for-the-badge&labelColor=1a1a1a

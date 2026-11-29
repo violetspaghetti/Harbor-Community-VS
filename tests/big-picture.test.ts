@@ -404,14 +404,3 @@ test("Big Picture Live TV uses the dedicated playlist store", () => {
   assert.doesNotMatch(live, /settings\.iptvPlaylists/);
   assert.doesNotMatch(setup, /settings\.iptvPlaylists/);
 });
-
-test("the standalone TV shell mounts the player opened by ViewProvider", () => {
-  const tv = readFileSync(
-    new URL("../src/views/big-picture/bp-tv-app.tsx", import.meta.url),
-    "utf8",
-  );
-
-  assert.match(tv, /const \{ player \} = useView\(\)/);
-  assert.match(tv, /\{player && \(/);
-  assert.match(tv, /<PlayerView/);
-});

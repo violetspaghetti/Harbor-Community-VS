@@ -48,8 +48,7 @@ function servePublicMediapipe() {
   };
 }
 
-export default defineConfig(({ mode }) => {
-  const android = mode === "android" || process.env.HARBOR_TARGET === "android";
+export default defineConfig(() => {
   const devHost = process.env.TAURI_DEV_HOST;
   return {
     staged: { "*": "vp check --fix" },
@@ -70,29 +69,11 @@ export default defineConfig(({ mode }) => {
       ),
       __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
     },
-    // Both entries ship. index-tv.html is what the TV window loads; index.html
-    // exists only so web_server.rs has a page to hand the phone for /remote,
-    // which the QR hand-off in onboarding depends on. Listing tv alone left the
-    // phone staring at "web assets are not available in this build".
-    // Vite 7 defaults to baseline-widely-available, a chrome107 floor. Android
-    // TV sticks and Fire TV ship a System WebView well below that, and the
-    // failure is a bare SyntaxError before React mounts, with no error surface
-    // on a device you cannot open devtools on. Pin a floor the hardware meets.
-    // This lowers syntax only; esbuild adds no API polyfills.
-    ...(android
-      ? {
-          build: {
-            target: "chrome87",
-            rollupOptions: { input: { tv: "index-tv.html", main: "index.html" } },
-          },
-        }
-      : {
-          build: {
-            rollupOptions: {
-              input: { main: "index.html", retro: "retro-player.html", tray: "tray.html" },
-            },
-          },
-        }),
+    build: {
+      rollupOptions: {
+        input: { main: "index.html", retro: "retro-player.html", tray: "tray.html" },
+      },
+    },
     server: {
       host: devHost || "127.0.0.1",
       port: 1420,
@@ -197,7 +178,7 @@ export default defineConfig(({ mode }) => {
     assetsInclude: ["**/*.onnx", "**/*.tflite"],
     optimizeDeps: {
       // Scan only app entries, not the installer or local HTML previews.
-      entries: ["index.html", "index-tv.html"],
+      entries: ["index.html"],
       // Reached only from a lazy route's own lazy child, so the scanner does not find it from an
       // entry. Discovered at runtime instead, it answers the first request with a 504 and a reload
       // the error boundary swallows, which strands that route until the dep cache is rebuilt.

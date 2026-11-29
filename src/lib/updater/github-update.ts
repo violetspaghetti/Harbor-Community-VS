@@ -3,9 +3,7 @@ import { normalizeReleaseTag, type GithubRelease } from "./github-release-format
 import { payloadVersionFor } from "./installer-plan";
 import type { HandoffPlan, HandoffProbe } from "./handoff";
 import type { NormalUpdateChannel } from "./channel";
-
-const API = "https://api.github.com/repos/Harborofficial/Harbor/releases";
-const RELEASES = "https://github.com/Harborofficial/Harbor/releases";
+import { RELEASES_API as API, RELEASES_URL as RELEASES } from "./release-links";
 
 export function compareReleaseVersions(a: string, b: string): number {
   const left = a

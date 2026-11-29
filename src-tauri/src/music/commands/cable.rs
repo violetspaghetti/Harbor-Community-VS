@@ -18,15 +18,11 @@ pub const CABLE_RATE_MAX: u32 = 768_000;
 #[path = "cable_linux.rs"]
 mod backend;
 
-#[cfg(target_os = "macos")]
-#[path = "../cable_mac/mod.rs"]
-mod backend;
-
 #[cfg(windows)]
 #[path = "../cable_win/mod.rs"]
 mod backend;
 
-#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
+#[cfg(not(any(target_os = "linux", windows)))]
 mod backend {
     use super::CableStatus;
     use crate::music::MusicState;

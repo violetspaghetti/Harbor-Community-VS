@@ -8,8 +8,9 @@ import {
   type GithubRelease,
   type ParsedRelease,
 } from "./github-release-format";
+import { RELEASES_API } from "./release-links";
 
-const API_URL = "https://api.github.com/repos/Harborofficial/Harbor/releases?per_page=30";
+const API_URL = `${RELEASES_API}?per_page=30`;
 const CACHE_KEY = "harbor.github.releases.v1";
 const FRESH_MS = 30 * 60 * 1000;
 

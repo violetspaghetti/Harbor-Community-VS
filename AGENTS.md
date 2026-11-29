@@ -24,7 +24,7 @@ The frontend owns the interface and user interactions. Rust owns native integrat
 
 - Correctness and reliability.
 - Smooth playback and responsive navigation.
-- Consistent behavior across Windows, macOS, Linux, and TV-style input.
+- Consistent behavior across Windows, Linux, and TV-style input (keyboard, remote, gamepad). macOS and Android are not supported targets.
 - Simple and maintainable code.
 
 When trade-offs are required, prefer predictable behavior over clever or temporary solutions.

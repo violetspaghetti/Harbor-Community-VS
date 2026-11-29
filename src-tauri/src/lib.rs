@@ -158,22 +158,6 @@ mod webview_helpers;
 #[cfg(windows)]
 mod win_graphics;
 
-// http_fetch calls crate::cf_solver on the challenge path, and the real solver
-// needs a hidden webview window that Android does not have. Rather than edit
-// http_fetch, mobile binds the same module name to a stub that reports the
-// capability as absent instead of pretending it succeeded.
-#[cfg(mobile)]
-#[path = "cf_solver_mobile.rs"]
-mod cf_solver;
-#[cfg(mobile)]
-mod mobile;
-// Android P2P policy. torrent_engine picks up engine_dir, new_session and the
-// DHT rate from here behind the same cfg, so leaving this undeclared silently
-// reverts Android to the desktop tuning: payloads into a cacheDir the OS
-// reclaims mid-stream, and 400 DHT qps that fills a home router's NAT table.
-#[cfg(target_os = "android")]
-mod p2p_android;
-
 #[cfg(desktop)]
 pub(crate) fn release_stremio_scheme(app: &tauri::AppHandle) {
     if cfg!(feature = "context-review") {
@@ -939,15 +923,6 @@ fn pending_open_file() -> &'static std::sync::Mutex<Option<String>> {
 #[tauri::command]
 fn harbor_take_pending_file() -> Option<String> {
     pending_open_file().lock().ok().and_then(|mut g| g.take())
-}
-
-// Android runs an entirely separate builder in `mobile.rs`. Desktop keeps this
-// one verbatim: the `cfg_attr(mobile, ...)` that used to sit here expanded to
-// nothing on desktop, so the emitted code is unchanged.
-#[cfg(mobile)]
-#[tauri::mobile_entry_point]
-pub fn run() {
-    mobile::run();
 }
 
 #[cfg(desktop)]

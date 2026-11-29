@@ -7,12 +7,10 @@ import test from "node:test";
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("subtitle credential commands are registered on desktop and mobile", () => {
+test("subtitle credential commands are registered on desktop", () => {
   const desktop = read("src-tauri/src/lib.rs");
-  const mobile = read("src-tauri/src/mobile.rs");
   for (const command of ["subtitle_credential_bind", "subtitle_credentials_clear"]) {
     assert.match(desktop, new RegExp(`subtitle_credentials::${command}`));
-    assert.match(mobile, new RegExp(`subtitle_credentials::${command}`));
   }
 });
 
