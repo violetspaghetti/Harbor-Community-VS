@@ -112,6 +112,12 @@ if (-not $SkipCore) {
   $oldTarget = $env:CARGO_TARGET_DIR
   try {
     $env:CARGO_TARGET_DIR = $coreDir
+    # ort-sys copies the ONNX Runtime DLLs into release\examples and release\deps
+    # when it cannot symlink them (CI runners have no symlink privilege), and it
+    # panics if those folders do not exist yet on a cold target directory.
+    foreach ($dir in @('examples', 'deps')) {
+      New-Item -ItemType Directory -Force -Path (Join-Path $coreDir "release\$dir") | Out-Null
+    }
     Invoke-Tool 'cargo' @(
       'build', '--manifest-path', 'src-tauri/Cargo.toml', '--locked',
       '--release', '--no-default-features', '--features',

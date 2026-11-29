@@ -111,7 +111,8 @@
           "openssl-libs",
           "ca-certificates"
         ],
-        "desktopTemplate": "main.desktop"
+        "desktopTemplate": "main.desktop",
+        "compression": { "type": "zstd", "level": 3 }
       }
     }
   },

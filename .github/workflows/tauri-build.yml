@@ -159,7 +159,7 @@ jobs:
         run: |
           pnpm run setup:fonts
           pnpm run setup:capstan
-          pnpm tauri build --target ${{ matrix.platform.target }} --bundles deb,rpm,appimage ${{ steps.sign.outputs.config }}
+          pnpm tauri build --target ${{ matrix.platform.target }} --bundles deb,rpm ${{ steps.sign.outputs.config }}
 
       - name: Build modular Windows managed installer
         if: matrix.platform.target == 'x86_64-pc-windows-msvc'
